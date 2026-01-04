@@ -1,0 +1,21 @@
+{
+  "name": "Photobooth App",
+  "short_name": "Photobooth",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0d0f12",
+  "theme_color": "#7c5cff",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icons/img1.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/img1.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

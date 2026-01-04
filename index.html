@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Photobooth</title>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#7c5cff">
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main class="app">
+    <section class="left">
+      <header class="app-header">
+        <h1>Photobooth</h1>
+        <p class="subtitle">Live filters, auto-capture and beautiful vertical strips</p>
+      </header>
+
+      <div class="camera-card glass">
+        <div class="video-wrap">
+          <video id="video" autoplay playsinline muted></video>
+          <div id="flash" class="flash"></div>
+          <div id="countdown" class="countdown"></div>
+        </div>
+
+        <div class="controls">
+          <div class="filters" id="filters">
+            <button data-filter="none" class="chip active">Normal</button>
+            <button data-filter="grayscale(1)" class="chip">Black &amp; White</button>
+            <button data-filter="sepia(0.7) contrast(1.05)" class="chip">Vintage</button>
+            <button data-filter="brightness(1.1) blur(1px)" class="chip">Soft Glow</button>
+            <button data-filter="hue-rotate(200deg) saturate(1.4)" class="chip">Neon</button>
+          </div>
+
+          <div class="actions">
+            <button id="captureBtn" class="btn primary">Capture Photo</button>
+            <button id="downloadBtn" class="btn outline" disabled>Download Strip</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="themes glass">
+        <h3>Themes</h3>
+        <div class="theme-grid" id="themes">
+          <label class="theme-card selected" data-theme="classic">
+            <input type="radio" name="theme" checked>
+            <div class="preview classic">Classic</div>
+          </label>
+          <label class="theme-card" data-theme="wedding">
+            <input type="radio" name="theme">
+            <div class="preview wedding">Wedding</div>
+          </label>
+          <label class="theme-card" data-theme="retro">
+            <input type="radio" name="theme">
+            <div class="preview retro">Retro</div>
+          </label>
+          <label class="theme-card" data-theme="neon">
+            <input type="radio" name="theme">
+            <div class="preview neon">Neon</div>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="right">
+      <div class="preview-card glass">
+        <h3>Strip Preview</h3>
+        <div class="strip-preview" id="stripPreview">
+          <canvas id="stripCanvas" width="1200" height="3600" hidden></canvas>
+          <img id="stripImage" alt="Strip preview" />
+        </div>
+        <div class="preview-meta">
+          <p id="info">No photos yet — capture to generate a strip.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">Built with ❤️ — Open in a secure (https) context to use the camera.</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
